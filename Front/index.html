@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <div class="container">
+            <div id="post" class="dados">
+                <form id="formPost">
+                    <h1>Insira as informações para inserir no banco</h1>
+                    <p>Insira o nome</p>
+                    <input placeholder="Nome" id="nomePost">
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+            <div id="put" class="dados">
+                <form id="formPut">
+                    <h1>Insira as informações para atualizar algo no banco</h1>
+                    <p>Insira o id da row desejada</p>
+                    <input placeholder="ID" id="idPut">
+                    <p>Insira o nome</p>
+                    <input placeholder="Nome" id="nomePut">
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+            <div id="get" class="dados">
+                <button id="getTodos">Listar todos</button>
+            </div>
+            <div id="getId" class="dados">
+                <form id="formGetId">
+                    <h1>Insira as informações para buscar algo no banco</h1>
+                    <p>Insira o id da row desejada</p>
+                    <input placeholder="ID" id="idGet">
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+            <div id="delete" class="dados">
+                <form  id="formDelete">
+                    <h1>Insira as informações para deletar algo no banco</h1>
+                    <p>Insira o id da row desejada</p>
+                    <input placeholder="ID" id="idDelete">
+                    <button type="submit">Enviar</button>
+                </form>
+            </div>
+        </div>
+        <div id="resultados">
+            <p id="resultadoBusca">O resultado das buscas aparecerão aqui!</p>
+        </div>
+    </main>
+</body>
+<script src="main.js"></script>
+</html>
