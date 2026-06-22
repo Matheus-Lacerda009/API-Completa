@@ -15,7 +15,7 @@ public class TabelaService {
         try {
             List<Tabela> tabelas = new ArrayList<>();
             String sql = "select * from Tabela";
-            PreparedStatement pr = Conexao.conexao().prepareStatement(sql);
+            PreparedStatement pr = Conexao.conectar().prepareStatement(sql);
             ResultSet rs = pr.executeQuery();
             while(rs.next()){
                 tabelas.add(new Tabela(rs.getLong("id"), rs.getString("nome")));
@@ -30,7 +30,7 @@ public class TabelaService {
     public Tabela buscarPorId(Long id){
         try{
             String sql = "select * from Tabela where id = ?";
-            PreparedStatement pr = Conexao.conexao().prepareStatement(sql);
+            PreparedStatement pr = Conexao.conectar().prepareStatement(sql);
             pr.setLong(1, id);
             ResultSet rs = pr.executeQuery();
             rs.next();
@@ -43,8 +43,8 @@ public class TabelaService {
 
     public Tabela salvar(Tabela tabela){
         try{
-            String sql = "insert into Tabela (id, nome) values (default, ?)";
-            PreparedStatement pr = Conexao.conexao().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            String sql = "insert into Tabela (nome) values (?)";
+            PreparedStatement pr = Conexao.conectar().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
             pr.setString(1, tabela.getNome());
             pr.executeUpdate();
             ResultSet rs = pr.getGeneratedKeys();
@@ -52,7 +52,7 @@ public class TabelaService {
             tabela.setId(rs.getLong("GENERATED_KEY"));
             return tabela;
         } catch (SQLException e){
-            System.out.println("Erro ao salvar!" + e.getMessage());
+            System.out.println("Erro ao salvar!");
             return null;
         }
     }
@@ -60,7 +60,7 @@ public class TabelaService {
     public Tabela atualizar(Tabela atl){
         try {
             String sql = "update Tabela set nome = ? where id = ?";
-            PreparedStatement pr = Conexao.conexao().prepareStatement(sql);
+            PreparedStatement pr = Conexao.conectar().prepareStatement(sql);
             pr.setString(1, atl.getNome());
             pr.setLong(2, atl.getId());
             pr.executeUpdate();
@@ -74,7 +74,7 @@ public class TabelaService {
     public void deletar(Long id){
         try{
             String sql = "delete from Tabela where id = ?";
-            PreparedStatement pr = Conexao.conexao().prepareStatement(sql);
+            PreparedStatement pr = Conexao.conectar().prepareStatement(sql);
             pr.setLong(1, id);
             pr.executeUpdate();
         } catch (SQLException e){

@@ -8,7 +8,7 @@ public class Conexao {
     private static final String USER = "root";
     private static final String PASSWORD = "root";
 
-    public static Connection conexao() {
+    public static Connection conectar() {
         try{
             return DriverManager.getConnection(URL, USER, PASSWORD);
 

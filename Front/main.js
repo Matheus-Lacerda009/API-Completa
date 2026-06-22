@@ -22,7 +22,11 @@ document.getElementById("getTodos").addEventListener("click", async (event) => {
             method : "GET"
         });
         const retorno = await resposta.json();
-        resultado.innerHTML = JSON.stringify(retorno).replaceAll("}", "<br>").replaceAll("{", "");
+        let res = "";
+        for(let i = 0; i < retorno.length; i++){
+            res += `<p>> Id: ${retorno[i].id} | Nome: ${retorno[i].nome}<p><br>`;
+        }
+        resultado.innerHTML = res;
     } catch (error) {
         console.log(error);
     }
@@ -37,7 +41,7 @@ document.getElementById("formGetId").addEventListener("submit", async (event) =>
             method : "GET"
         });
         const retorno = await resposta.json();
-        resultado.innerHTML = JSON.stringify(retorno);
+        resultado.innerHTML = `<p>> Id: ${retorno.id} | Nome: ${retorno.nome}<p><br>`;
     } catch (error) {
         console.log(error);
     }

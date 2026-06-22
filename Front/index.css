@@ -8,10 +8,7 @@
     height: 50vh;
     width: 99vw;
     justify-content: center;
-}
-
-#put{
-    height: 40vh;
+    margin: auto;
 }
 
 .dados{
